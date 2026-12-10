@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh‑CN">
+<body>
+  <button id="getBtn">请求获取服务端随机数</button>
+  <div id="output"></div>
+
+  <script>
+    const btn = document.querySelector('#getBtn');
+    const output = document.querySelector('#output');
+    // 替换成你自己部署完的vercel api地址
+    const API_URL = "https://xxx.vercel.app/api/random";
+
+    btn.onclick = async ()=>{
+      output.innerText = "请求中...";
+      try {
+        const res = await fetch(API_URL);
+        if(!res.ok){
+          output.innerText = `获取失败，HTTP状态码：${res.status}`;
+          return;
+        }
+        const data = await res.json();
+        // 根据接口返回的字段调整，假设返回 { value: 0.xxxx }
+        output.innerText = `服务端返回随机数：${data.value}`;
+      } catch(err){
+        // 网络层面失败：断网、跨域、接口挂掉，提示解析/获取失败
+        output.innerText = `网络请求或解析失败：${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
